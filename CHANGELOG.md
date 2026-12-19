@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.0.8](https://github.com/tokuhirom/ansible-collection-inventory-sacloud/compare/v0.0.7...v0.0.8) - 2026-12-19
+
+- Run tagpr with GITHUB_TOKEN and pin GitHub Actions by @tokuhirom in https://github.com/tokuhirom/ansible-collection-inventory-sacloud/pull/14
+- Immutable Releases に対応したリリース手順に変更する by @tokuhirom in https://github.com/tokuhirom/ansible-collection-inventory-sacloud/pull/17
+
 ## [v0.0.7](https://github.com/tokuhirom/ansible-collection-inventory-sacloud/compare/v0.0.6...v0.0.7) - 2026-01-08
 - feat: sort servers by server name by @tokuhirom in https://github.com/tokuhirom/ansible-collection-inventory-sacloud/pull/12
 
