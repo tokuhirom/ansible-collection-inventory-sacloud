@@ -39,11 +39,21 @@ jobs:
         run: |
           make build
 
-      - name: Upload Release Assets
+      - name: Create draft GitHub Release with assets
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ env.TAG }}
+          draft: true
           files: tokuhirom-sacloud-*.tar.gz
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Immutable Releases: assets cannot be added once a release is published,
+      # so the release above is created as a draft and published only here,
+      # after every asset has been uploaded.
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ env.TAG }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
